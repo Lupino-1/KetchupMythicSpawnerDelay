@@ -2,6 +2,7 @@ package dev.rajce.ketchupMythicSpawnerDelay.managers;
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -59,6 +60,12 @@ public class MessageManager {
     public void sendMessage(Player player,String message) {
         if(message ==null)return;
         player.sendMessage(translateColors(message));
+
+    }
+
+    public void sendMessage(CommandSender sender, String message) {
+        if(message ==null)return;
+        sender.sendMessage(translateColors(message));
 
     }
     public void broadcastMessage(String message) {

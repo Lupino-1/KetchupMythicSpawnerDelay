@@ -1,3 +1,5 @@
 spawners:
   example-spawner:
     delay: 10
+    enable-spawning-in-delay: false #Pokud je hodnota false tak ve chvíli kdy probíhá delay na respawn zabitého moba se nemůže spawnout nic jiného kromě jiných mobů s delay
+    enable: true
