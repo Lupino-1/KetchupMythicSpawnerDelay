@@ -1,0 +1,3 @@
+spawners:
+  example-spawner:
+    delay: 10
