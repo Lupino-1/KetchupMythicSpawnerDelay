@@ -7,8 +7,11 @@ description: Simple addon for MythicMobs which adds features to mm spawners
 commands:
   ketchupmythicspawnerdelay:
     permission: ketchupmythicspawnerdelay.admin
+    aliases:
+      - "spawnerdelay"
 
 
 permissions:
   ketchupmythicspawnerdelay.admin:
     default: op
+

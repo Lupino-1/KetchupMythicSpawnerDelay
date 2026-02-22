@@ -13,6 +13,12 @@ import java.util.List;
 
 public class Maincompleter implements TabCompleter {
 
+    private final KetchupMythicSpawnerDelay plugin;
+
+    public Maincompleter(KetchupMythicSpawnerDelay plugin) {
+        this.plugin = plugin;
+    }
+
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String  [] strings) {
 
@@ -22,16 +28,25 @@ public class Maincompleter implements TabCompleter {
         if (strings.length==1){
             result.add("setspawnerdelay");
             result.add("reload");
-            result.add("enable");
-            result.add("disable");
+            result.add("enabledelay");
+            result.add("disabledelay");
+            result.add("spawningindelayon");
+            result.add("spawningindelayoff");
+
             return result;
         }
 
         if (strings.length==2){
+            if(strings[0].equalsIgnoreCase("setspawnerdelay")) {
+                for (MythicSpawner spawner : MythicBukkit.inst().getSpawnerManager().getSpawners()) {
+                    result.add(spawner.getName());
+                }
+            }else {
+                if(strings[0].equalsIgnoreCase("reload")) return null;
+                return plugin.getConfig().getConfigurationSection("spawners").getKeys(false).stream().toList();
 
-            for(MythicSpawner spawner:MythicBukkit.inst().getSpawnerManager().getSpawners()){
-                result.add(spawner.getName());
             }
+
 
 
             return result;

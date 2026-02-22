@@ -36,6 +36,7 @@ public class MainCommand implements CommandExecutor {
 
         switch (args[0].toLowerCase()){
 
+
             case "setspawnerdelay":
 
                 if (args.length < 3) {
@@ -43,7 +44,10 @@ public class MainCommand implements CommandExecutor {
                     return true;
                 }
 
-                if(!isSpawner(args[1]))return true;
+                if(!isSpawner(args[1])){
+                    messageManager.sendMessage(sender,"&c"+args[0]+" is not a valid spawner.");
+                    return true;
+                }
 
                 try{
                     int value = Integer.parseInt(args[2]);
@@ -53,36 +57,84 @@ public class MainCommand implements CommandExecutor {
                     plugin.saveConfig();
                     messageManager.sendMessage(sender,"&aSuccessfully set spawner delay to "+value+".");
                 }catch (Exception e){
-
+                    messageManager.sendMessage(sender,"&c"+args[2]+" is not a valid number.");
                 }
 
                 return true;
 
-            case "enable":
+
+
+            case "enabledelay":
 
                 if (args.length < 2) {
                     messageManager.sendMessage(sender ,"&cUsage /ketchupmythicspawnerdelay enable <spawnerName>");
                     return true;
                 }
 
-                if(!isSpawner(args[1]))return true;
+                if(!isSpawner(args[1])){
+                    messageManager.sendMessage(sender,"&c"+args[0]+" is not a valid spawner.");
+                    return true;
+                }
                 messageManager.sendMessage(sender,"&aSuccessfully enabled spawner "+args[1]+".");
                 plugin.getConfig().set("spawners."+args[1]+".enable",true);
                 plugin.saveConfig();
                 return true;
 
-            case "disable":
+
+
+            case "disabledelay":
 
                 if (args.length < 2) {
                     messageManager.sendMessage(sender,"&cUsage /ketchupmythicspawnerdelay disable <spawnerName>");
                     return true;
                 }
 
-                if(!isSpawner(args[1]))return true;
+                if(!isSpawner(args[1])){
+                    messageManager.sendMessage(sender,"&c"+args[0]+" is not a valid spawner.");
+                    return true;
+                }
                 messageManager.sendMessage(sender,"&aSuccessfully disabled spawner "+args[1]+".");
                 plugin.getConfig().set("spawners."+args[1]+".enable",false);
                 plugin.saveConfig();
                 return true;
+
+
+
+            case "spawningindelayoff":
+
+                if (args.length < 2) {
+                    messageManager.sendMessage(sender,"&cUsage /ketchupmythicspawnerdelay spawningindelayoff <spawnerName>");
+                    return true;
+                }
+
+                if(!isSpawner(args[1])){
+                    messageManager.sendMessage(sender,"&c"+args[0]+" is not a valid spawner.");
+                    return true;
+                }
+                messageManager.sendMessage(sender,"&aSuccessfully turned off normal spawning in delay for spawner "+args[1]+".");
+                plugin.getConfig().set("spawners."+args[1]+".enable-spawning-in-delay",false);
+                plugin.saveConfig();
+                return true;
+
+
+
+            case "spawningindelayon":
+
+                if (args.length < 2) {
+                    messageManager.sendMessage(sender,"&cUsage /ketchupmythicspawnerdelay spawningindelayon <spawnerName>");
+                    return true;
+                }
+
+                if(!isSpawner(args[1])){
+                    messageManager.sendMessage(sender,"&c"+args[0]+" is not a valid spawner.");
+                    return true;
+                }
+                messageManager.sendMessage(sender,"&aSuccessfully turned on normal spawning in delay for spawner "+args[1]+".");
+                plugin.getConfig().set("spawners."+args[1]+".enable-spawning-in-delay",true);
+                plugin.saveConfig();
+                return true;
+
+
 
             case "reload":
                 try {

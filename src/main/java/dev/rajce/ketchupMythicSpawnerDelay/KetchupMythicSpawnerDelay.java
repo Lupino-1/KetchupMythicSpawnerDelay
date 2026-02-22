@@ -4,6 +4,8 @@ import dev.rajce.ketchupMythicSpawnerDelay.listeners.EntityDeathListener;
 import dev.rajce.ketchupMythicSpawnerDelay.managers.MessageManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.List;
+
 public final class KetchupMythicSpawnerDelay extends JavaPlugin {
 
     private MessageManager messageManager;
@@ -14,7 +16,8 @@ public final class KetchupMythicSpawnerDelay extends JavaPlugin {
         messageManager = new MessageManager(this);
         getServer().getPluginManager().registerEvents(new EntityDeathListener(this),this);
         getCommand("ketchupmythicspawnerdelay").setExecutor(new MainCommand(this));
-        getCommand("ketchupmythicspawnerdelay").setTabCompleter(new Maincompleter());
+        getCommand("ketchupmythicspawnerdelay").setTabCompleter(new Maincompleter(this));
+
     }
 
     @Override
